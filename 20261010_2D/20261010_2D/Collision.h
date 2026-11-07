@@ -1,7 +1,8 @@
 #pragma once
-#include"Config.h"
+#include "Config.h"
 class Collision
 {
+
 private:
 	int x;
 	int y;
@@ -10,21 +11,23 @@ private:
 
 public:
 	Collision();
-	
+
 	//矩形の位置と大きさを設定
-	void SetRect(int x, int y);
+	void SetRect(int x, int y, int width, int height);
 	//矩形の位置だけを変更する
 	void SetPosition(int x, int y);
 	//矩形同士が重なっているか調べる
-	bool IsHit(const Collision& other)const;
+	bool IsHit(const Collision& other) const;
 	//衝突した矩形を、指定された空き方向へ押し戻す
-	void DixPosition(const Collision& block, unsigned char blockInfo);
+	void FixPosition(const Collision& block, unsigned char blockInfo);
 	//Get関数
 	int GetX() const;
 	int GetY() const;
 	int GetWidth() const;
-	int GetHeight() const;
+	int GetHeight()const;
 	int GetRight()const;
-	int GetBottom()const;
+	int GetBottom() const
+
+
 };
 

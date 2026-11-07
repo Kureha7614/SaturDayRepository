@@ -1,11 +1,11 @@
 #include"Dxlib.h"
 #include"Config.h"
-#include"Map.h"
+#include "Map.h"
 
-int WINAPI WinMain(HINSTANCE histance, HINSTANCE hPrevInstace, LPSTR lpCmdLine, int nCmdShow)
+int WINAPI WinMain(HINSTANCE hIstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	ChangeWindowMode(TRUE);
-	if (DxLib_Init() == -1)return -1;
+	if (DxLib_Init() == -1) return -1;
 	SetDrawScreen(DX_SCREEN_BACK);
 	//マップを管理するオブジェクト
 	Map map;
@@ -28,7 +28,10 @@ int WINAPI WinMain(HINSTANCE histance, HINSTANCE hPrevInstace, LPSTR lpCmdLine, 
 
 		ScreenFlip();
 	}
+
 	map.Finalize();
 	DxLib_End();
+
 	return 0;
+
 }
